@@ -1,0 +1,9 @@
+data/raw/*
+!data/raw/.gitkeep
+*.duckdb
+*.db
+*.wal
+.venv/
+venv/
+__pycache__/
+*.pyc
