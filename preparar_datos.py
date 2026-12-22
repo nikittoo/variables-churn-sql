@@ -40,7 +40,6 @@ def parsear_argumentos() -> argparse.Namespace:
 
 
 def a_texto(valor):
-    """Devuelve el valor como texto limpio; los vacios quedan como None."""
     if pd.isna(valor) or valor == "":
         return None
     if isinstance(valor, float) and valor == int(valor):
