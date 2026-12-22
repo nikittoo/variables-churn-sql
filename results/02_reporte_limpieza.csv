@@ -1,0 +1,12 @@
+orden,concepto,filas
+1,Filas en el CSV (ambas hojas),1067371
+2,Filas tras quitar el solape de hojas,1044848
+3,  con cliente_id vacio,235287
+4,  con cantidad menor o igual a 0,22557
+5,  con precio menor o igual a 0,6029
+6,  cancelaciones (factura con prefijo C),19165
+7,  ajustes contables (prefijo A),6
+8,  codigos administrativos o de prueba,187
+9,Filas limpias (cumplen todas las reglas),790969
+10,Clientes distintos en las filas limpias,5869
+11,Facturas distintas en las filas limpias,36894
