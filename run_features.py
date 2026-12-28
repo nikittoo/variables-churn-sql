@@ -11,11 +11,12 @@ BASE_DIR = Path(__file__).resolve().parent
 CARPETA_SQL = BASE_DIR / "sql"
 
 # Archivos que crean vistas (se ejecutan primero y en este orden).
-VISTAS = ["01_lineas_limpias"]
+VISTAS = ["01_lineas_limpias", "03_features_rfm_tendencia"]
 
-# Consultas que se imprimen y se guardan: (archivo, titulo, maximo de filas a imprimir).
 CONSULTAS = [
     ("02_reporte_limpieza", "Reporte de limpieza", None),
+    ("04_exportar_features", "Variables por cliente (primeras 10 filas)", 10),
+    ("05_validacion_features", "Validacion de las variables", None),
 ]
 
 
@@ -82,6 +83,10 @@ def main() -> int:
         print("Ejecuta primero: python preparar_datos.py")
         return 1
 
+    if args.fecha_referencia.day != 1:
+        print("La fecha de referencia debe ser el dia 1 de un mes (para tener un ultimo mes completo).")
+        return 1
+    
     conexion = duckdb.connect(":memory:")
     conexion.execute("SET VARIABLE archivo = ?", [args.input.as_posix()])
     conexion.execute("SET VARIABLE fecha_referencia = ?", [args.fecha_referencia])

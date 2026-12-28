@@ -1,0 +1,14 @@
+orden,control,resultado,esperado,estado
+1,Clientes en la tabla = clientes con compras antes del corte,5841,5841,OK
+2,Filas con cliente_id repetido,0,0,OK
+3,Valores NULL en las columnas que no admiten NULL,0,0,OK
+4,Clientes de un solo pedido sin dias_promedio_entre_pedidos (debe ser 0 de diferencia),0,0,OK
+5,Clientes con recency_dias menor a 1,0,0,OK
+6,Clientes con frequency_pedidos menor a 1,0,0,OK
+7,Clientes con monetary_total menor o igual a 0,0,0,OK
+8,Clientes con gasto_ultimo_mes negativo,0,0,OK
+9,"Gasto total distinto de (promedio historico x meses + ultimo mes), tolerancia 0.5",0,0,OK
+10,"trend_delta distinto de (ultimo mes - promedio historico), tolerancia 0.02",0,0,OK
+11,Compro en el ultimo mes pero recency_dias es mayor a 30 (o al reves),0,0,OK
+12,Pedidos: suma de frequency_pedidos menos facturas distintas,0,0,OK
+13,Importe: suma de monetary_total menos importe total (tolerancia 1.0),0,0,OK
